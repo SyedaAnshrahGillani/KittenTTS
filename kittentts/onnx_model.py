@@ -55,10 +55,7 @@ class KittenTTS_1_Onnx:
         self.text_cleaner = TextCleaner()
         
         # Available voices
-        self.available_voices = [
-            'expr-voice-2-m', 'expr-voice-2-f', 'expr-voice-3-m', 'expr-voice-3-f', 
-            'expr-voice-4-m', 'expr-voice-4-f', 'expr-voice-5-m', 'expr-voice-5-f'
-        ]
+        self.available_voices = list(self.voices.keys())
     
     def _prepare_inputs(self, text: str, voice: str, speed: float = 1.0) -> dict:
         """Prepare ONNX model inputs from text and voice parameters."""
@@ -124,7 +121,7 @@ class KittenTTS_1_Onnx:
 
 # Example usage
 if __name__ == "__main__":
-    tts = KittenTTS()
+    tts = KittenTTS_1_Onnx()
     
     text = """
     It begins with an "Ugh!" Another mysterious stain appears on a favorite shirt. Every trick has been tried, but the stain persists.
